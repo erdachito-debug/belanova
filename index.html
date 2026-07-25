@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Proceso de incorporación de Belanova Transport." />
+    <title>Belanova Transport | Proceso de Ingreso</title>
+    <style>
+      :root { --ink:#080a12; --surface:#111628; --line:rgba(207,216,255,.15); --text:#eff2ff; --muted:#a8b1cb; --blue:#3b82f6; --violet:#7c3aed; --display:"Bahnschrift","Arial Narrow","Segoe UI",sans-serif; --body:"Segoe UI",Arial,sans-serif; --container:min(1160px,calc(100% - 64px)); }
+      * { box-sizing:border-box; }
+      html { scroll-behavior:smooth; }
+      body { margin:0; overflow-x:hidden; color:var(--text); background:var(--ink); font-family:var(--body); line-height:1.6; }
+      body.is-loading { overflow:hidden; }
+      img { display:block; max-width:100%; }
+      a { color:inherit; text-decoration:none; }
+      .loader { position:fixed; z-index:20; inset:0; display:grid; place-content:center; gap:18px; background:#080a12; transition:opacity .5s ease,visibility .5s ease; }
+      .loader img { width:150px; height:76px; object-fit:contain; }
+      .loader span { display:block; width:150px; height:2px; overflow:hidden; background:rgba(174,188,255,.2); }
+      .loader span::before { display:block; width:48%; height:100%; background:linear-gradient(90deg,var(--blue),var(--violet)); content:""; animation:loading 1s infinite ease-in-out; }
+      .is-ready .loader { visibility:hidden; opacity:0; }
+      .container { width:var(--container); margin-inline:auto; }
+      .topbar { position:absolute; z-index:2; top:0; left:0; width:100%; padding:21px 0; }
+      .brand { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+      .brand img { width:90px; height:45px; object-fit:contain; object-position:left; }
+      .brand span { color:#c5cdee; font-family:var(--display); font-size:.62rem; font-weight:700; letter-spacing:.17em; text-transform:uppercase; }
+      .hero { position:relative; display:grid; min-height:430px; overflow:hidden; background:#0b0d15; isolation:isolate; }
+      .hero::before { position:absolute; z-index:-2; inset:0; background:linear-gradient(90deg,rgba(3,4,12,.93),rgba(5,6,15,.63) 47%,rgba(5,7,16,.22)),linear-gradient(0deg,#080a12,transparent 48%),url("assets/images/hero-belanova.png") center 52%/cover no-repeat; content:""; animation:zoom 16s ease-out both; }
+      .hero::after { position:absolute; z-index:-1; inset:0; opacity:.27; background-image:linear-gradient(rgba(175,188,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(175,188,255,.08) 1px,transparent 1px); background-size:64px 64px; mask-image:linear-gradient(90deg,#000,transparent 72%); content:""; }
+      .hero__content { align-self:center; padding-top:64px; }
+      .eyebrow { display:flex; align-items:center; gap:10px; margin:0 0 16px; color:#c4ccef; font-family:var(--display); font-size:.65rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; }
+      .eyebrow::before { width:23px; height:1px; background:var(--blue); content:""; }
+      h1,h2,h3,p { margin-top:0; }
+      h1,h2,h3 { font-family:var(--display); letter-spacing:-.048em; line-height:.98; }
+      h1 { margin:0 0 19px; font-size:clamp(3rem,6.5vw,6rem); }
+      h1 em,h2 em { color:#b7c0ff; font-style:normal; }
+      .hero p:not(.eyebrow) { max-width:475px; margin:0; color:#d2d8ed; font-size:1rem; }
+      .process { padding:93px 0 106px; background:radial-gradient(circle at 88% 8%,rgba(80,60,183,.18),transparent 28%),#080a12; }
+      .process__intro { display:flex; align-items:end; justify-content:space-between; gap:30px; margin-bottom:43px; }
+      h2 { margin-bottom:0; font-size:clamp(2.3rem,4.7vw,4.5rem); }
+      .process__intro > p { max-width:330px; margin:0; color:var(--muted); font-size:.91rem; }
+      .wizard { display:grid; grid-template-columns:247px minmax(0,1fr); gap:clamp(42px,8vw,115px); align-items:start; }
+      .wizard-nav { position:sticky; top:20px; }
+      .wizard-nav > p { margin:0 0 14px; color:#aeb8df; font-family:var(--display); font-size:.62rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; }
+      .wizard-nav ol { display:grid; padding:0; margin:0; list-style:none; border-top:1px solid var(--line); }
+      .wizard-nav li { display:grid; grid-template-columns:34px 1fr; align-items:center; min-height:46px; border-bottom:1px solid var(--line); color:#7c86a4; font-family:var(--display); font-size:.77rem; font-weight:600; letter-spacing:-.01em; transition:color .25s ease,padding .25s ease,background .25s ease; }
+      .wizard-nav li span { color:#616d8d; font-family:var(--body); font-size:.61rem; letter-spacing:.08em; }
+      .wizard-nav li.is-active { padding-left:7px; color:#c4ceff; background:linear-gradient(90deg,rgba(83,72,182,.17),transparent); }
+      .wizard-nav li.is-active span { color:#9bacff; }
+      .wizard-nav__count { display:flex; justify-content:space-between; padding-top:19px; color:#7c87a7; font-family:var(--display); font-size:.6rem; letter-spacing:.11em; text-transform:uppercase; }
+      .wizard-nav__count strong { color:#aebbff; font-weight:600; }
+      .wizard-panel { overflow:hidden; border:1px solid var(--line); background:linear-gradient(140deg,rgba(24,30,52,.82),rgba(11,14,25,.9)); box-shadow:0 20px 50px rgba(0,0,0,.15); }
+      .step { min-height:534px; padding:clamp(31px,5vw,62px); animation:stepIn .45s ease both; }
+      .step[hidden] { display:none; }
+      .step__label { display:inline-flex; padding:4px 9px; margin-bottom:16px; border:1px solid rgba(160,174,255,.27); color:#b9c5ff; background:rgba(102,90,207,.1); font-family:var(--display); font-size:.59rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+      .step h2 { margin:0 0 15px; font-size:clamp(2.4rem,4.6vw,4.35rem); }
+      .step__lead { max-width:640px; margin-bottom:34px; color:var(--muted); }
+      .rule-list { display:grid; gap:0; border-top:1px solid var(--line); }
+      .rule { padding:17px 0; border-bottom:1px solid var(--line); }
+      .rule strong { display:block; margin-bottom:5px; color:#ecedfc; font-family:var(--display); font-size:.84rem; letter-spacing:.01em; }
+      .rule p { max-width:690px; margin:0; color:#aab3cb; font-size:.88rem; }
+      .notice { padding:21px; border-left:2px solid #7789f6; color:#bcc5e6; background:rgba(82,95,191,.12); font-size:.88rem; }
+      .notice strong { color:#edf0ff; }
+      .check-card { display:flex; align-items:center; gap:17px; max-width:670px; padding:20px; border:1px solid var(--line); background:rgba(7,10,19,.34); }
+      .check-card__icon { display:grid; flex:0 0 auto; place-items:center; width:39px; height:39px; border:1px solid #8292e7; border-radius:50%; color:#b7c4ff; font-size:1.1rem; }
+      .check-card strong { display:block; margin-bottom:3px; color:#ecedfc; font-family:var(--display); font-size:.9rem; }
+      .check-card p { margin:0; color:#9ea9c5; font-size:.82rem; }
+      .app-flow { display:grid; gap:11px; max-width:690px; }
+      .app-flow__item { display:grid; grid-template-columns:41px 1fr; gap:15px; align-items:start; padding:17px; border:1px solid var(--line); background:rgba(7,10,19,.3); }
+      .app-flow__item > span { display:grid; place-items:center; width:30px; height:30px; border-radius:50%; color:#c2ccff; background:linear-gradient(135deg,#405ed2,#7d45d7); font-family:var(--display); font-size:.61rem; font-weight:700; }
+      .app-flow__item strong { display:block; margin:1px 0 4px; color:#eef0fd; font-family:var(--display); font-size:.87rem; }
+      .app-flow__item p { margin:0; color:#9ea9c5; font-size:.82rem; }
+      .highlight { color:#c9d2ff; font-weight:700; }
+      .step__actions { display:flex; justify-content:flex-end; margin-top:34px; }
+      .accept { display:inline-flex; align-items:center; justify-content:center; gap:14px; min-height:50px; padding:13px 20px; border:1px solid transparent; color:#fff; background:linear-gradient(105deg,var(--blue),var(--violet) 65%,#a855c7); box-shadow:0 13px 30px rgba(83,65,225,.22); font-family:var(--display); font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; transition:transform .25s ease,box-shadow .25s ease; }
+      .accept:hover { box-shadow:0 17px 36px rgba(83,65,225,.42); transform:translateY(-3px); }
+      .accept--app { background:linear-gradient(105deg,#315dd5,#7040c4); }
+      .finish { display:grid; place-content:center; min-height:534px; text-align:center; }
+      .finish__mark { display:grid; place-items:center; width:56px; height:56px; margin:0 auto 21px; border:1px solid #8794e7; border-radius:50%; color:#b8c3ff; font-size:1.3rem; box-shadow:0 0 35px rgba(101,95,231,.25); }
+      .finish .step__lead { margin-inline:auto; }
+      .finish__tags { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:22px 0 8px; }
+      .finish__tags span { padding:5px 9px; border:1px solid var(--line); color:#aab5d7; font-family:var(--display); font-size:.59rem; letter-spacing:.08em; text-transform:uppercase; }
+      footer { display:flex; justify-content:space-between; padding:24px 0; border-top:1px solid var(--line); color:#6d7793; font-family:var(--display); font-size:.58rem; letter-spacing:.13em; text-transform:uppercase; }
+      @keyframes loading { from { transform:translateX(-120%); } to { transform:translateX(330%); } }
+      @keyframes zoom { from { transform:scale(1.05); } to { transform:scale(1); } }
+      @keyframes stepIn { from { opacity:0; transform:translateX(16px); } to { opacity:1; transform:none; } }
+      @media (max-width:800px) { :root { --container:calc(100% - 44px); } .brand span { display:none; } .hero { min-height:375px; } .hero::before { background-position:57% center; } .hero__content { padding-top:50px; } .process { padding:72px 0; } .process__intro { align-items:start; flex-direction:column; gap:19px; margin-bottom:35px; } .wizard { grid-template-columns:1fr; gap:31px; } .wizard-nav { position:static; } .wizard-nav ol { grid-template-columns:repeat(4,1fr); } .wizard-nav li { grid-template-columns:1fr; min-height:52px; padding:6px; border-right:1px solid var(--line); font-size:.61rem; line-height:1.1; } .wizard-nav li:nth-child(4n) { border-right:0; } .wizard-nav li span { font-size:.55rem; } .wizard-nav li.is-active { padding-left:8px; } .wizard-nav__count { display:none; } .step { min-height:0; padding:28px 21px; } .finish { min-height:440px; } }
+      @media (max-width:480px) { :root { --container:calc(100% - 32px); } .topbar { padding-top:17px; } .hero { min-height:350px; } .hero p:not(.eyebrow) { font-size:.91rem; } .wizard-nav ol { grid-template-columns:repeat(3,1fr); } .wizard-nav li:nth-child(4n) { border-right:1px solid var(--line); } .wizard-nav li:nth-child(3n) { border-right:0; } .step h2 { font-size:2.45rem; } .step__lead { font-size:.91rem; } .rule { padding:14px 0; } .app-flow__item { grid-template-columns:32px 1fr; gap:10px; padding:14px; } .step__actions { justify-content:stretch; } .accept { width:100%; } footer { align-items:start; flex-direction:column; gap:8px; } }
+      @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+    </style>
+  </head>
+  <body class="is-loading">
+    <div class="loader" aria-label="Cargando Belanova Transport"><img src="assets/images/logo-white.png" alt="" /><span></span></div>
+    <header class="topbar"><div class="container brand"><a href="#inicio" aria-label="Belanova Transport"><img src="assets/images/logo-white.png" alt="Belanova Transport" /></a><span>Proceso de incorporación · Los Santos</span></div></header>
+    <main>
+      <section class="hero" id="inicio"><div class="container hero__content"><p class="eyebrow">Belanova Transport / Proceso guiado</p><h1>Tu ruta<br /><em>comienza aquí.</em></h1><p>Revisa y acepta cada punto del proceso de incorporación antes de acceder al aplicativo oficial de la empresa.</p></div></section>
+      <section class="process" id="proceso">
+        <div class="container">
+          <div class="process__intro"><div><p class="eyebrow">Guía de incorporación</p><h2>Confirma cada<br /><em>etapa.</em></h2></div><p>El proceso avanza de manera ordenada. Lee cada apartado y selecciona <strong>Aceptar y continuar</strong> para pasar al siguiente.</p></div>
+          <div class="wizard" data-wizard>
+            <aside class="wizard-nav"><p>Progreso de ingreso</p><ol aria-label="Etapas del proceso"><li class="is-active"><span>01</span>Flota</li><li><span>02</span>Radio</li><li><span>03</span>Documentos</li><li><span>04</span>Aplicativo</li><li><span>05</span>Contrato</li><li><span>06</span>Alta</li><li><span>07</span>Inducción</li></ol><div class="wizard-nav__count"><span>Progreso</span><strong data-count>01 / 07</strong></div></aside>
+            <div class="wizard-panel">
+              <article class="step" data-step="1"><span class="step__label">Paso 01 / Normativa de operación</span><h2>Gestión de la<br /><em>Flota Vehicular.</em></h2><p class="step__lead">La responsabilidad sobre cada unidad se mantiene desde el inicio de su turno hasta su devolución al garaje.</p><div class="rule-list"><div class="rule"><strong>Estacionamiento</strong><p>Al finalizar su turno o el uso de una unidad, el vehículo debe quedar obligatoriamente estacionado en su lugar designado dentro del garaje.</p></div><div class="rule"><strong>Mantenimiento</strong><p>Es su responsabilidad entregar la unidad en perfecto estado mecánico y estético.</p></div><div class="rule"><strong>Protocolo de Urgencia</strong><p>Si por una emergencia excepcional no puede cumplir con los puntos anteriores, debe informarlo de inmediato a través de nuestro aplicativo. Somos estrictos con esta comunicación; omitirla no será tolerado.</p></div></div><div class="step__actions"><button class="accept" type="button" data-next>Acepto la normativa <span>→</span></button></div></article>
+              <article class="step" data-step="2" hidden><span class="step__label">Paso 02 / Normativa de operación</span><h2>Uso de la Radio<br />de <em>Comunicación.</em></h2><p class="step__lead">La radio es una herramienta operativa. Cada mensaje debe aportar orden, precisión y respeto a la compañía.</p><div class="rule-list"><div class="rule"><strong>Moderación</strong><p>La frecuencia de radio es de uso exclusivo y estricto para fines laborales.</p></div><div class="rule"><strong>Comportamiento</strong><p>Queda estrictamente prohibido el spam o el uso de lenguaje inapropiado que sature el canal, dificulte las operaciones o moleste a sus compañeros.</p></div></div><div class="step__actions"><button class="accept" type="button" data-next>Acepto el uso de radio <span>→</span></button></div></article>
+              <article class="step" data-step="3" hidden><span class="step__label">Paso 03 / Protocolo de ingreso</span><h2>Validación de<br /><em>Documentos.</em></h2><p class="step__lead">Antes de formalizar su incorporación, el personal a cargo debe verificar su documentación.</p><div class="check-card"><span class="check-card__icon">✓</span><div><strong>Licencia de conducir</strong><p>Deberá presentar su licencia de conducir al personal a cargo para verificar que se encuentre vigente y en regla.</p></div></div><div class="step__actions"><button class="accept" type="button" data-next>Documento validado <span>→</span></button></div></article>
+              <article class="step" data-step="4" hidden><span class="step__label">Paso 04 / Protocolo de ingreso</span><h2>Integración al<br /><em>Aplicativo.</em></h2><p class="step__lead">El aplicativo oficial concentra la comunicación formal de su proceso dentro de Belanova Transport.</p><div class="app-flow"><div class="app-flow__item"><span>01</span><div><strong>Ingresar al aplicativo</strong><p>Deberá ingresar al aplicativo oficial de la empresa.</p></div></div><div class="app-flow__item"><span>02</span><div><strong>Abrir su ticket</strong><p>Procederá a abrir su ticket para leer atentamente los mensajes de <span class="highlight">“Aceptado”</span> e <span class="highlight">“Introducción”</span>.</p></div></div></div><p class="notice"><strong>Nota:</strong> este paso se encuentra en fase de prueba para agilizar su ingreso.</p><div class="step__actions"><button class="accept" type="button" data-next>Entendido, continuar <span>→</span></button></div></article>
+              <article class="step" data-step="5" hidden><span class="step__label">Paso 05 / Protocolo de ingreso</span><h2>Formalización de<br /><em>Contrato.</em></h2><p class="step__lead">Realizaremos la presentación formal y la bienvenida oficial al equipo.</p><div class="check-card"><span class="check-card__icon">✦</span><div><strong>Bienvenida oficial</strong><p>Este momento confirma su incorporación a una compañía que prioriza el trabajo en equipo, la responsabilidad y la confianza.</p></div></div><div class="step__actions"><button class="accept" type="button" data-next>Acepto la bienvenida <span>→</span></button></div></article>
+              <article class="step" data-step="6" hidden><span class="step__label">Paso 06 / Protocolo de ingreso</span><h2>Alta en el<br /><em>Sistema.</em></h2><p class="step__lead">Su información quedará registrada para integrar formalmente la operación de Belanova Transport.</p><div class="check-card"><span class="check-card__icon">✓</span><div><strong>Registro y rango</strong><p>Se le unirá oficialmente a la base de datos de la empresa y se le asignará su rango correspondiente.</p></div></div><div class="step__actions"><button class="accept" type="button" data-next>Confirmar alta <span>→</span></button></div></article>
+              <article class="step" data-step="7" hidden><span class="step__label">Paso 07 / Protocolo de ingreso</span><h2>Recorrido de<br /><em>Inducción.</em></h2><p class="step__lead">Finalizaremos con un recorrido donde le mostraremos las instalaciones del garaje y le explicaremos a detalle cómo está conformada toda nuestra flota.</p><div class="check-card"><span class="check-card__icon">◇</span><div><strong>Conozca su entorno</strong><p>La inducción le permitirá entender cómo iniciar cada jornada y dónde encontrar el apoyo que necesite.</p></div></div><div class="step__actions"><button class="accept" type="button" data-next>Finalizar inducción <span>→</span></button></div></article>
+              <article class="step finish" data-step="8" hidden><div><div class="finish__mark">✦</div><span class="step__label">Proceso completado</span><h2>Bienvenido a<br /><em>Belanova.</em></h2><p class="step__lead">Ha completado todas las etapas de incorporación. Seleccione el botón para acceder al aplicativo oficial y continuar con su ingreso.</p><div class="finish__tags"><span>Flota</span><span>Radio</span><span>Documentos</span><span>Aplicativo</span><span>Alta</span></div><div class="step__actions"><a class="accept accept--app" href="https://hublink.gg/BelaNovaTransport">Ir al aplicativo oficial <span>↗</span></a></div></div></article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="container"><span>© 2024 Belanova Transport</span><span>Los Santos · San Andreas</span></footer>
+    <script>
+      window.addEventListener('load', () => { document.body.classList.remove('is-loading'); document.body.classList.add('is-ready'); });
+      const wizard = document.querySelector('[data-wizard]');
+      const steps = [...wizard.querySelectorAll('[data-step]')];
+      const navigation = [...wizard.querySelectorAll('.wizard-nav li')];
+      const count = wizard.querySelector('[data-count]');
+      let currentStep = 1;
+      function showStep(nextStep) {
+        currentStep = Math.min(nextStep, steps.length);
+        steps.forEach((step) => { const visible = Number(step.dataset.step) === currentStep; step.hidden = !visible; });
+        navigation.forEach((item, index) => item.classList.toggle('is-active', index + 1 === Math.min(currentStep, 7)));
+        count.textContent = `${String(Math.min(currentStep, 7)).padStart(2, '0')} / 07`;
+        wizard.scrollIntoView({ behavior:'smooth', block:'start' });
+      }
+      wizard.querySelectorAll('[data-next]').forEach((button) => button.addEventListener('click', () => showStep(currentStep + 1)));
+    </script>
+  </body>
+</html>
